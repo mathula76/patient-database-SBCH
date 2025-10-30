@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<!-- saved from url=(0065)file:///C:/Users/mathu/Downloads/standalone_patient_db%20(4).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBSCH Patient Database</title>
+    <script src="./SBSCH Patient Database 4th Version_files/tesseract.min.js.download"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #1565c0;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #1976d2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1565c0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.4);
+        }
+
+        .btn-success {
+            background: #43a047;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #388e3c;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-danger {
+            background: #e53935;
+            color: white;
+        }
+
+        .btn-purple {
+            background: #7b1fa2;
+            color: white;
+        }
+
+        .btn-orange {
+            background: #f57c00;
+            color: white;
+        }
+
+        .btn-info {
+            background: #0288d1;
+            color: white;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #1976d2;
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        .info-card {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .info-card p:first-child {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .info-card p:last-child {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .diagnosis-item {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .icd-search-results {
+            position: absolute;
+            width: 100%;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+            margin-top: 4px;
+        }
+
+        .icd-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .icd-item:hover {
+            background: #e3f2fd;
+        }
+
+        .icd-item:last-child {
+            border-bottom: none;
+        }
+
+        .patient-list-item {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .patient-list-item:hover {
+            background: #e3f2fd;
+            transform: translateX(5px);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-blue {
+            background: #bbdefb;
+            color: #1565c0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .camera-view {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: #000;
+        }
+
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading.active {
+            display: flex;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #1976d2;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .btn, .no-print {
+                display: none !important;
+            }
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            color: #1565c0;
+            border: 1px solid #90caf9;
+        }
+
+        .doc-item {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .section-divider {
+            border-top: 2px solid #e0e0e0;
+            margin: 30px 0;
+            padding-top: 20px;
+        }
+
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 2px solid #ddd;
+        }
+
+        .doc-upload-area {
+            background: #f9f9f9;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .progress-text {
+            margin-top: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .diagnosis-box {
+            background: #f9f9f9;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .diagnosis-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: flex-end;
+        }
+
+        .diagnosis-input-group > div {
+            flex: 1;
+        }
+
+        textarea.form-control {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .extracted-text-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .extracted-text-content {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .manual-entry-section {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Home View -->
+        <div id="homeView" class="view">
+            <div class="card">
+                <div class="header">
+                    <h1>Sirimavo Bandaranaike Specialised Children's Hospital</h1>
+                    <p>Patient Database Management System</p>
+                    <p style="font-size: 14px; color: #888; margin-top: 5px;">Dr Mathula Hettiarachchi - Consultant Pediatric Surgeon</p>
+                </div>
+
+                <div class="grid-3">
+                    <button class="btn btn-primary" onclick="showNewPatient()" style="padding: 40px; font-size: 18px; flex-direction: column;">
+                        <span style="font-size: 48px;">➕</span>
+                        <div style="margin-top: 10px;">New Patient</div>
+                        <div style="font-size: 14px; font-weight: normal; opacity: 0.9;">Register a new patient</div>
+                    </button>
+                    <button class="btn btn-success" onclick="showSearch()" style="padding: 40px; font-size: 18px; flex-direction: column;">
+                        <span style="font-size: 48px;">🔍</span>
+                        <div style="margin-top: 10px;">Search Patients</div>
+                        <div style="font-size: 14px; font-weight: normal; opacity: 0.9;">Find patient records</div>
+                    </button>
+                    <button class="btn btn-info" onclick="exportDatabase()" style="padding: 40px; font-size: 18px; flex-direction: column;">
+                        <span style="font-size: 48px;">💾</span>
+                        <div style="margin-top: 10px;">Export Database</div>
+                        <div style="font-size: 14px; font-weight: normal; opacity: 0.9;">Download all patient data</div>
+                    </button>
+                </div>
+
+                <h3 style="margin-bottom: 15px; color: #333;">Recent Patients</h3>
+                <div id="recentPatients"><p style="text-align: center; color: #666; padding: 30px;">No patients registered yet</p></div>
+            </div>
+        </div>
+
+        <!-- New Patient View -->
+        <div id="newPatientView" class="view hidden">
+            <div class="card">
+                <h2 style="color: #1565c0; margin-bottom: 25px;">New Patient Registration</h2>
+                
+                <div class="alert alert-info">
+                    <strong>Patient ID:</strong> <span id="newPatientId">SBSCH25100457</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Extract Demographics from Document Photo</label>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="openCamera(&#39;demographics&#39;)">📷 Take Photo</button>
+                        <button class="btn btn-success" onclick="document.getElementById(&#39;demoUpload&#39;).click()">📤 Upload Image</button>
+                        <input type="file" id="demoUpload" accept="image/*" style="display: none;" onchange="handleDemoUpload(event)">
+                    </div>
+                    <div id="demoImagePreview"></div>
+                </div>
+
+                <!-- Extracted Text Section -->
+                <div id="extractedTextSection" class="hidden">
+                    <div class="extracted-text-box">
+                        <h4 style="color: #856404; margin-bottom: 10px;">📄 Extracted Text from Document</h4>
+                        <p style="color: #856404; font-size: 13px; margin-bottom: 10px;">Review the text below and manually enter any missing information into the form fields above.</p>
+                        <div class="extracted-text-content" id="extractedTextContent"></div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="name" class="form-control" placeholder="Enter patient name">
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" id="dob" class="form-control" onchange="calculateAge()">
+                    </div>
+                    <div class="form-group">
+                        <label>Age (auto-calculated)</label>
+                        <input type="text" id="age" class="form-control" placeholder="Auto-calculated" readonly="" style="background: #f5f5f5;">
+                    </div>
+                    <div class="form-group">
+                        <label>Sex</label>
+                        <select id="sex" class="form-control">
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Weight (kg)</label>
+                        <input type="text" id="weight" class="form-control" placeholder="kg">
+                    </div>
+                    <div class="form-group">
+                        <label>Birth Weight (kg)</label>
+                        <input type="text" id="birthWeight" class="form-control" placeholder="kg">
+                    </div>
+                    <div class="form-group">
+                        <label>Gestation (weeks)</label>
+                        <input type="text" id="gestation" class="form-control" placeholder="weeks">
+                    </div>
+                    <div class="form-group">
+                        <label>Admission Type</label>
+                        <select id="admissionType" class="form-control">
+                            <option value="">Select</option>
+                            <option value="Requested">Requested</option>
+                            <option value="Urgent">Urgent</option>
+                            <option value="Acute">Acute</option>
+                            <option value="Neonatal">Neonatal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Patient Type</label>
+                        <select id="patientType" class="form-control">
+                            <option value="Outpatient">Outpatient</option>
+                            <option value="Inpatient">Inpatient</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Admission</label>
+                        <input type="date" id="dateAdmission" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Discharge</label>
+                        <input type="date" id="dateDischarge" class="form-control">
+                    </div>
+                </div>
+
+                <!-- Diagnosis Section -->
+                <div class="diagnosis-box">
+                    <h3 style="margin-bottom: 15px; color: #333;">Diagnoses (Add up to 10)</h3>
+                    <p style="color: #666; font-size: 14px; margin-bottom: 15px;">You can search ICD-10 codes or enter free text diagnoses</p>
+                    
+                    <div class="form-group" style="position: relative;">
+                        <label>Search ICD-10 Code</label>
+                        <input type="text" id="icdSearch" class="form-control" placeholder="Search ICD-10 code or diagnosis..." oninput="searchICD(this.value)" onfocus="searchICD(this.value)">
+                        <div id="icdResults" class="icd-search-results hidden"></div>
+                    </div>
+
+                    <div style="text-align: center; margin: 20px 0; color: #999;">OR</div>
+
+                    <div class="form-group">
+                        <label>Enter Free Text Diagnosis</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="freeTextDiagnosis" class="form-control" placeholder="Enter diagnosis description...">
+                            <button class="btn btn-primary" onclick="addFreeTextDiagnosis()">Add</button>
+                        </div>
+                    </div>
+
+                    <div id="selectedDiagnoses"></div>
+                    <div id="diagnosisCounter" style="text-align: right; color: #666; font-size: 14px; margin-top: 10px;">0 / 10 diagnoses added</div>
+                </div>
+
+                <!-- Document Upload Section -->
+                <div class="section-divider">
+                    <h3 style="color: #333; margin-bottom: 15px;">📄 Upload Medical Documents (Optional)</h3>
+                    <p style="color: #666; font-size: 14px; margin-bottom: 15px;">You can upload medical documents now, or add them later from the patient record.</p>
+                    
+                    <div class="doc-upload-area">
+                        <div class="form-group">
+                            <label>Document Type</label>
+                            <select id="newPatientDocType" class="form-control">
+                                <option value="">Select document type...</option>
+                                <option value="Progress Report">Progress Report</option>
+                                <option value="Surgical Intervention">Surgical Intervention</option>
+                                <option value="Blood Investigation">Blood Investigation</option>
+                                <option value="Imaging Report">Imaging Report</option>
+                                <option value="Discharge Summary">Discharge Summary</option>
+                                <option value="Consultation Note">Consultation Note</option>
+                                <option value="Laboratory Results">Laboratory Results</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <h4 style="margin: 15px 0 10px 0; color: #333;">Upload Option 1: Photo/Image</h4>
+                        <div class="btn-group" style="margin-bottom: 20px;">
+                            <button class="btn btn-primary" onclick="openCamera(&#39;newPatientDoc&#39;)">📷 Take Photo</button>
+                            <button class="btn btn-success" onclick="document.getElementById(&#39;newPatientDocUpload&#39;).click()">📤 Choose File</button>
+                            <input type="file" id="newPatientDocUpload" accept="image/*" style="display: none;" onchange="handleNewPatientDocUpload(event)">
+                        </div>
+
+                        <div style="text-align: center; margin: 20px 0; color: #999;">OR</div>
+
+                        <h4 style="margin: 15px 0 10px 0; color: #333;">Upload Option 2: Manual Text Entry</h4>
+                        <div class="form-group">
+                            <label>Enter Document Details/Findings</label>
+                            <textarea id="newPatientManualDocText" class="form-control" placeholder="Type the document content here..." style="min-height: 120px;"></textarea>
+                        </div>
+                        <button class="btn btn-success" onclick="addManualDocumentToNewPatient()">💾 Save Manual Entry</button>
+                    </div>
+                    
+                    <div id="newPatientDocuments"></div>
+                </div>
+
+                <div class="btn-group" style="margin-top: 30px;">
+                    <button class="btn btn-success" onclick="savePatient()">💾 Save Patient</button>
+                    <button class="btn btn-secondary" onclick="showHome()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search View -->
+        <div id="searchView" class="view hidden">
+            <div class="card">
+                <h2 style="color: #1565c0; margin-bottom: 25px;">Search Patients</h2>
+                
+                <div class="btn-group" style="margin-bottom: 20px;">
+                    <select id="searchType" class="form-control" style="width: auto;">
+                        <option value="name">Search by Name</option>
+                        <option value="diagnosis">Search by Diagnosis</option>
+                    </select>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Enter search term..." style="flex: 1;">
+                    <button class="btn btn-primary" onclick="performSearch()">🔍 Search</button>
+                </div>
+
+                <div id="searchResults"></div>
+
+                <button class="btn btn-secondary" onclick="showHome()" style="margin-top: 20px;">Back to Home</button>
+            </div>
+        </div>
+
+        <!-- Patient View -->
+        <div id="patientView" class="view hidden">
+            <div class="card">
+                <div style="border-bottom: 2px solid #1565c0; padding-bottom: 20px; margin-bottom: 20px;">
+                    <div class="header">
+                        <h1>Sirimavo Bandaranaike Specialised Children's Hospital</h1>
+                        <p>Dr Mathula Hettiarachchi - Consultant Pediatric Surgeon</p>
+                    </div>
+                    
+                    <div class="flex-between">
+                        <div>
+                            <h2 style="color: #333;" id="patientName"></h2>
+                            <p style="color: #666;">Patient ID: <span id="patientId"></span></p>
+                        </div>
+                        <div class="btn-group no-print">
+                            <button class="btn btn-orange" onclick="editPatient()">✏️ Edit</button>
+                            <button class="btn btn-success" onclick="window.print()">📥 Export PDF</button>
+                            <button class="btn btn-secondary" onclick="showHome()">Close</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demographic Photo -->
+                <div id="demographicPhotoSection"></div>
+
+                <h3 style="margin-bottom: 15px;">Demographics</h3>
+                <div class="grid-4" id="patientDemographics"></div>
+
+                <h3 style="margin: 25px 0 15px 0;">Diagnoses</h3>
+                <div id="patientDiagnoses"></div>
+
+                <div class="flex-between" style="margin-top: 30px;">
+                    <h3>Medical Documents</h3>
+                    <button class="btn btn-purple no-print" onclick="toggleDocUpload()">📤 Upload Document</button>
+                </div>
+
+                <div id="docUploadSection" class="hidden" style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                    <div class="form-group">
+                        <label>Document Type</label>
+                        <select id="docType" class="form-control">
+                            <option value="">Select document type...</option>
+                            <option value="Progress Report">Progress Report</option>
+                            <option value="Surgical Intervention">Surgical Intervention</option>
+                            <option value="Blood Investigation">Blood Investigation</option>
+                            <option value="Imaging Report">Imaging Report</option>
+                            <option value="Discharge Summary">Discharge Summary</option>
+                            <option value="Consultation Note">Consultation Note</option>
+                            <option value="Laboratory Results">Laboratory Results</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <h4 style="margin: 15px 0 10px 0; color: #333;">Upload Option 1: Photo/Image</h4>
+                    <div class="btn-group" style="margin-bottom: 20px;">
+                        <button class="btn btn-primary" onclick="openCamera(&#39;document&#39;)">📷 Take Photo</button>
+                        <button class="btn btn-success" onclick="document.getElementById(&#39;docUpload&#39;).click()">📤 Choose File</button>
+                        <input type="file" id="docUpload" accept="image/*" style="display: none;" onchange="handleDocUpload(event)">
+                    </div>
+
+                    <div style="text-align: center; margin: 20px 0; color: #999;">OR</div>
+
+                    <h4 style="margin: 15px 0 10px 0; color: #333;">Upload Option 2: Manual Text Entry</h4>
+                    <div class="form-group">
+                        <label>Enter Document Details/Findings</label>
+                        <textarea id="manualDocText" class="form-control" placeholder="Type the document content here..." style="min-height: 120px;"></textarea>
+                    </div>
+                    <button class="btn btn-success" onclick="addManualDocument()">💾 Save Manual Entry</button>
+                </div>
+
+                <div id="patientDocuments"></div>
+            </div>
+        </div>
+
+        <!-- Edit Patient View -->
+        <div id="editPatientView" class="view hidden">
+            <div class="card">
+                <h2 style="color: #1565c0; margin-bottom: 25px;">Edit Patient Details</h2>
+                
+                <div class="alert alert-info">
+                    <strong>Patient ID:</strong> <span id="editPatientId"></span>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="editName" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" id="editDob" class="form-control" onchange="calculateEditAge()">
+                    </div>
+                    <div class="form-group">
+                        <label>Age (auto-calculated)</label>
+                        <input type="text" id="editAge" class="form-control" readonly="" style="background: #f5f5f5;">
+                    </div>
+                    <div class="form-group">
+                        <label>Sex</label>
+                        <select id="editSex" class="form-control">
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Weight (kg)</label>
+                        <input type="text" id="editWeight" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Birth Weight (kg)</label>
+                        <input type="text" id="editBirthWeight" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Gestation (weeks)</label>
+                        <input type="text" id="editGestation" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Admission Type</label>
+                        <select id="editAdmissionType" class="form-control">
+                            <option value="">Select</option>
+                            <option value="Requested">Requested</option>
+                            <option value="Urgent">Urgent</option>
+                            <option value="Acute">Acute</option>
+                            <option value="Neonatal">Neonatal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Patient Type</label>
+                        <select id="editPatientType" class="form-control">
+                            <option value="Outpatient">Outpatient</option>
+                            <option value="Inpatient">Inpatient</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Admission</label>
+                        <input type="date" id="editDateAdmission" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Discharge</label>
+                        <input type="date" id="editDateDischarge" class="form-control">
+                    </div>
+                </div>
+
+                <div class="btn-group" style="margin-top: 30px;">
+                    <button class="btn btn-success" onclick="saveEditedPatient()">💾 Save Changes</button>
+                    <button class="btn btn-secondary" onclick="cancelEdit()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Modal -->
+    <div id="cameraModal" class="modal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 15px;">Position document in frame</h3>
+            <video id="cameraVideo" class="camera-view" autoplay="" playsinline=""></video>
+            <canvas id="cameraCanvas" style="display: none;"></canvas>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="capturePhoto()">📷 Capture Photo</button>
+                <button class="btn btn-secondary" onclick="closeCamera()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading">
+        <div style="background: white; padding: 30px; border-radius: 12px; text-align: center; min-width: 250px;">
+            <div class="spinner"></div>
+            <p style="margin-top: 15px; color: #333;" id="loadingText">Processing image...</p>
+            <p class="progress-text" id="progressText"></p>
+        </div>
+    </div>
+
+    <script>
+        // ICD-10 Codes Database
+        const ICD10_CODES = [
+            { code: 'P07.0', description: 'Extremely low birth weight newborn' },
+            { code: 'P07.1', description: 'Other low birth weight newborn' },
+            { code: 'P07.2', description: 'Extreme immaturity of newborn' },
+            { code: 'P07.3', description: 'Other preterm newborn' },
+            { code: 'P22.0', description: 'Respiratory distress syndrome of newborn' },
+            { code: 'P59.9', description: 'Neonatal jaundice, unspecified' },
+            { code: 'K40.90', description: 'Unilateral inguinal hernia, without obstruction or gangrene' },
+            { code: 'K35.80', description: 'Acute appendicitis' },
+            { code: 'Q43.1', description: 'Hirschsprung disease' },
+            { code: 'Q79.2', description: 'Exomphalos' },
+            { code: 'Q79.3', description: 'Gastroschisis' },
+            { code: 'K56.0', description: 'Intussusception' },
+            { code: 'K42.9', description: 'Umbilical hernia without obstruction or gangrene' },
+            { code: 'Q41.0', description: 'Congenital absence, atresia and stenosis of duodenum' },
+            { code: 'Q42.9', description: 'Congenital absence, atresia and stenosis of large intestine' },
+            { code: 'Q64.1', description: 'Exstrophy of urinary bladder' },
+            { code: 'N13.5', description: 'Crossing vessel and stricture of ureter' },
+            { code: 'Q62.0', description: 'Congenital hydronephrosis' },
+            { code: 'J18.9', description: 'Pneumonia, unspecified organism' },
+            { code: 'A09', description: 'Gastroenteritis and colitis of infectious origin' },
+            { code: 'K21.9', description: 'Gastro-esophageal reflux disease' },
+            { code: 'Q39.0', description: 'Atresia of oesophagus without fistula' },
+            { code: 'Q39.1', description: 'Atresia of oesophagus with tracheo-oesophageal fistula' }
+        ];
+
+        let currentPatientData = {
+            diagnoses: [],
+            documents: [],
+            demographicImage: null
+        };
+        let cameraStream = null;
+        let cameraMode = '';
+        let currentViewingPatient = null;
+
+        // Initialize app
+        function init() {
+            loadRecentPatients();
+            document.getElementById('newPatientId').textContent = generatePatientId();
+        }
+
+        // Generate unique patient ID
+        function generatePatientId() {
+            const date = new Date();
+            const year = date.getFullYear().toString().slice(-2);
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+            return `SBSCH${year}${month}${random}`;
+        }
+
+        // Calculate age from date of birth
+        function calculateAge() {
+            const dob = document.getElementById('dob').value;
+            if (dob) {
+                const birthDate = new Date(dob);
+                const today = new Date();
+                let age = today.getFullYear() - birthDate.getFullYear();
+                const monthDiff = today.getMonth() - birthDate.getMonth();
+                
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                    age--;
+                }
+                
+                // Handle infants
+                if (age === 0) {
+                    const months = today.getMonth() - birthDate.getMonth() + 
+                                  (12 * (today.getFullYear() - birthDate.getFullYear()));
+                    if (months < 1) {
+                        const days = Math.floor((today - birthDate) / (1000 * 60 * 60 * 24));
+                        document.getElementById('age').value = `${days} days`;
+                    } else {
+                        document.getElementById('age').value = `${months} months`;
+                    }
+                } else {
+                    document.getElementById('age').value = `${age} years`;
+                }
+            }
+        }
+
+        function calculateEditAge() {
+            const dob = document.getElementById('editDob').value;
+            if (dob) {
+                const birthDate = new Date(dob);
+                const today = new Date();
+                let age = today.getFullYear() - birthDate.getFullYear();
+                const monthDiff = today.getMonth() - birthDate.getMonth();
+                
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                    age--;
+                }
+                
+                if (age === 0) {
+                    const months = today.getMonth() - birthDate.getMonth() + 
+                                  (12 * (today.getFullYear() - birthDate.getFullYear()));
+                    if (months < 1) {
+                        const days = Math.floor((today - birthDate) / (1000 * 60 * 60 * 24));
+                        document.getElementById('editAge').value = `${days} days`;
+                    } else {
+                        document.getElementById('editAge').value = `${months} months`;
+                    }
+                } else {
+                    document.getElementById('editAge').value = `${age} years`;
+                }
+            }
+        }
+
+        // Navigation
+        function showHome() {
+            hideAllViews();
+            document.getElementById('homeView').classList.remove('hidden');
+            loadRecentPatients();
+        }
+
+        function showNewPatient() {
+            hideAllViews();
+            document.getElementById('newPatientView').classList.remove('hidden');
+            resetForm();
+            document.getElementById('newPatientId').textContent = generatePatientId();
+            currentPatientData = { diagnoses: [], documents: [], demographicImage: null };
+        }
+
+        function showSearch() {
+            hideAllViews();
+            document.getElementById('searchView').classList.remove('hidden');
+        }
+
+        function showPatientView(patientId) {
+            const patients = getPatients();
+            const patient = patients.find(p => p.id === patientId);
+            if (patient) {
+                currentViewingPatient = patient;
+                hideAllViews();
+                document.getElementById('patientView').classList.remove('hidden');
+                displayPatientDetails(patient);
+            }
+        }
+
+        function hideAllViews() {
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.add('hidden');
+            });
+        }
+
+        // Camera functions
+        function openCamera(mode) {
+            cameraMode = mode;
+            const modal = document.getElementById('cameraModal');
+            const video = document.getElementById('cameraVideo');
+            
+            modal.classList.add('active');
+            
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+                .then(stream => {
+                    cameraStream = stream;
+                    video.srcObject = stream;
+                })
+                .catch(err => {
+                    alert('Camera access denied. Please enable camera permissions in your browser settings.');
+                    closeCamera();
+                });
+        }
+
+        function closeCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            document.getElementById('cameraModal').classList.remove('active');
+        }
+
+        function capturePhoto() {
+            const video = document.getElementById('cameraVideo');
+            const canvas = document.getElementById('cameraCanvas');
+            
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0);
+            
+            const imageData = canvas.toDataURL('image/jpeg');
+            closeCamera();
+            
+            if (cameraMode === 'demographics') {
+                processImage(imageData, 'demographics');
+            } else if (cameraMode === 'document') {
+                processImage(imageData, 'document');
+            } else if (cameraMode === 'newPatientDoc') {
+                processImage(imageData, 'newPatientDoc');
+            }
+        }
+
+        // Image processing with OCR
+        async function processImage(imageData, type) {
+            showLoading('Extracting text from image...');
+            
+            try {
+                const result = await Tesseract.recognize(imageData, 'eng', {
+                    logger: m => {
+                        if (m.status === 'recognizing text') {
+                            updateProgress(`Processing: ${Math.round(m.progress * 100)}%`);
+                        }
+                    }
+                });
+                
+                const extractedText = result.data.text;
+                
+                if (type === 'demographics') {
+                    currentPatientData.demographicImage = imageData;
+                    document.getElementById('demoImagePreview').innerHTML = 
+                        `<img src="${imageData}" class="image-preview" alt="Demographic document">`;
+                    
+                    autoFillDemographics(extractedText);
+                } else if (type === 'document' || type === 'newPatientDoc') {
+                    const docType = type === 'document' ? 
+                        document.getElementById('docType').value : 
+                        document.getElementById('newPatientDocType').value;
+                    
+                    if (!docType) {
+                        alert('Please select a document type first');
+                        hideLoading();
+                        return;
+                    }
+                    
+                    if (type === 'newPatientDoc') {
+                        addDocumentToNewPatient(imageData, extractedText, docType);
+                    } else {
+                        addDocument(imageData, extractedText);
+                    }
+                }
+            } catch (error) {
+                console.error('OCR Error:', error);
+                alert('Error extracting text. You can still save the image and enter data manually.');
+                
+                if (type === 'demographics') {
+                    currentPatientData.demographicImage = imageData;
+                    document.getElementById('demoImagePreview').innerHTML = 
+                        `<img src="${imageData}" class="image-preview" alt="Demographic document">`;
+                }
+            }
+            
+            hideLoading();
+        }
+
+        function autoFillDemographics(text) {
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+            
+            const nameMatch = text.match(/name[:\s]+([^\n]+)/i);
+            if (nameMatch && nameMatch[1].length > 2) {
+                document.getElementById('name').value = nameMatch[1].trim();
+            }
+            
+            const dobMatch = text.match(/(?:dob|birth|born)[:\s]+(\d{1,2}[-\/]\d{1,2}[-\/]\d{2,4})/i);
+            if (dobMatch) {
+                const dateStr = dobMatch[1];
+                const parts = dateStr.split(/[-\/]/);
+                if (parts.length === 3) {
+                    let year = parts[2].length === 2 ? '20' + parts[2] : parts[2];
+                    document.getElementById('dob').value = `${year}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}`;
+                    calculateAge();
+                }
+            }
+            
+            const sexMatch = text.match(/(?:sex|gender)[:\s]+(male|female)/i);
+            if (sexMatch) {
+                document.getElementById('sex').value = sexMatch[1].charAt(0).toUpperCase() + sexMatch[1].slice(1).toLowerCase();
+            }
+            
+            const weightMatch = text.match(/weight[:\s]+(\d+\.?\d*)\s*kg/i);
+            if (weightMatch) {
+                document.getElementById('weight').value = weightMatch[1];
+            }
+        }
+
+        function handleDemoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    processImage(e.target.result, 'demographics');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function addDocumentToNewPatient(imageData, extractedText, docType) {
+            const newDoc = {
+                id: Date.now(),
+                type: docType,
+                date: new Date().toISOString(),
+                image: imageData,
+                extractedText: extractedText
+            };
+
+            currentPatientData.documents.push(newDoc);
+            document.getElementById('newPatientDocType').value = '';
+            updateNewPatientDocumentsDisplay();
+        }
+
+        function updateNewPatientDocumentsDisplay() {
+            const container = document.getElementById('newPatientDocuments');
+            if (currentPatientData.documents.length > 0) {
+                container.innerHTML = '<h4 style="margin: 20px 0 10px 0; color: #333;">Uploaded Documents:</h4>' +
+                    currentPatientData.documents.map(doc => `
+                        <div class="doc-item">
+                            <div style="display: flex; justify-content: space-between; align-items: start;">
+                                <div>
+                                    <div style="font-weight: 600; color: #333;">${doc.type}</div>
+                                    <div style="font-size: 12px; color: #666;">${new Date(doc.date).toLocaleDateString()}</div>
+                                </div>
+                                <button class="btn btn-danger" onclick="removeNewPatientDoc(${doc.id})" style="padding: 6px 12px;">❌</button>
+                            </div>
+                            ${doc.extractedText ? `<p style="font-size: 14px; color: #666; margin-top: 10px; max-height: 100px; overflow-y: auto;">${doc.extractedText}</p>` : ''}
+                        </div>
+                    `).join('');
+            } else {
+                container.innerHTML = '';
+            }
+        }
+
+        function removeNewPatientDoc(docId) {
+            currentPatientData.documents = currentPatientData.documents.filter(d => d.id !== docId);
+            updateNewPatientDocumentsDisplay();
+        }
+
+        function handleNewPatientDocUpload(event) {
+            const docType = document.getElementById('newPatientDocType').value;
+            if (!docType) {
+                alert('Please select a document type first');
+                return;
+            }
+            
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    processImage(e.target.result, 'newPatientDoc');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleDocUpload(event) {
+            const docType = document.getElementById('docType').value;
+            if (!docType) {
+                alert('Please select a document type first');
+                return;
+            }
+            
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    processImage(e.target.result, 'document');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function addDocument(imageData, extractedText) {
+            const docType = document.getElementById('docType').value;
+            if (!docType) {
+                alert('Please select a document type first');
+                return;
+            }
+
+            const newDoc = {
+                id: Date.now(),
+                type: docType,
+                date: new Date().toISOString(),
+                image: imageData,
+                extractedText: extractedText
+            };
+
+            if (!currentViewingPatient.documents) {
+                currentViewingPatient.documents = [];
+            }
+            currentViewingPatient.documents.push(newDoc);
+
+            const patients = getPatients();
+            const index = patients.findIndex(p => p.id === currentViewingPatient.id);
+            if (index !== -1) {
+                patients[index] = currentViewingPatient;
+                localStorage.setItem('patients', JSON.stringify(patients));
+            }
+
+            document.getElementById('docType').value = '';
+            document.getElementById('docUploadSection').classList.add('hidden');
+            displayPatientDetails(currentViewingPatient);
+        }
+
+        function toggleDocUpload() {
+            const section = document.getElementById('docUploadSection');
+            section.classList.toggle('hidden');
+        }
+
+        // ICD and Diagnosis Management
+        function searchICD(term) {
+            const resultsDiv = document.getElementById('icdResults');
+            
+            if (term.length < 2) {
+                resultsDiv.classList.add('hidden');
+                return;
+            }
+
+            const results = ICD10_CODES.filter(code => 
+                code.code.toLowerCase().includes(term.toLowerCase()) ||
+                code.description.toLowerCase().includes(term.toLowerCase())
+            ).slice(0, 10);
+
+            if (results.length > 0) {
+                resultsDiv.innerHTML = results.map(code => `
+                    <div class="icd-item" onclick='addDiagnosis(${JSON.stringify(code)})'>
+                        <div style="font-weight: 600; color: #1565c0;">${code.code}</div>
+                        <div style="font-size: 14px; color: #666;">${code.description}</div>
+                    </div>
+                `).join('');
+                resultsDiv.classList.remove('hidden');
+            } else {
+                resultsDiv.classList.add('hidden');
+            }
+        }
+
+        function addDiagnosis(code) {
+            if (currentPatientData.diagnoses.length >= 10) {
+                alert('Maximum 10 diagnoses allowed');
+                return;
+            }
+            
+            if (!currentPatientData.diagnoses.find(d => d.code === code.code)) {
+                currentPatientData.diagnoses.push({
+                    type: 'ICD',
+                    code: code.code,
+                    description: code.description
+                });
+                updateDiagnosesDisplay();
+            }
+            document.getElementById('icdSearch').value = '';
+            document.getElementById('icdResults').classList.add('hidden');
+        }
+
+        function addFreeTextDiagnosis() {
+            if (currentPatientData.diagnoses.length >= 10) {
+                alert('Maximum 10 diagnoses allowed');
+                return;
+            }
+
+            const text = document.getElementById('freeTextDiagnosis').value.trim();
+            if (!text) {
+                alert('Please enter a diagnosis');
+                return;
+            }
+
+            currentPatientData.diagnoses.push({
+                type: 'FREE_TEXT',
+                description: text
+            });
+            
+            document.getElementById('freeTextDiagnosis').value = '';
+            updateDiagnosesDisplay();
+        }
+
+        function removeDiagnosis(index) {
+            currentPatientData.diagnoses.splice(index, 1);
+            updateDiagnosesDisplay();
+        }
+
+        function updateDiagnosesDisplay() {
+            const container = document.getElementById('selectedDiagnoses');
+            const counter = document.getElementById('diagnosisCounter');
+            
+            counter.textContent = `${currentPatientData.diagnoses.length} / 10 diagnoses added`;
+            
+            if (currentPatientData.diagnoses.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = '<h4 style="margin: 20px 0 10px 0; color: #333;">Selected Diagnoses:</h4>' +
+                currentPatientData.diagnoses.map((d, index) => `
+                    <div class="diagnosis-item">
+                        <div>
+                            ${d.type === 'ICD' ? 
+                                `<span style="font-weight: 600; color: #1565c0;">${d.code}</span>
+                                 <span style="color: #666;"> - ${d.description}</span>` :
+                                `<span style="font-weight: 600; color: #666;">Free Text:</span>
+                                 <span style="color: #666;"> ${d.description}</span>`
+                            }
+                        </div>
+                        <button class="btn btn-danger" onclick="removeDiagnosis(${index})" style="padding: 6px 12px;">❌</button>
+                    </div>
+                `).join('');
+        }
+
+        // Patient management
+        function savePatient() {
+            const name = document.getElementById('name').value;
+            const dob = document.getElementById('dob').value;
+
+            if (!name || !dob) {
+                alert('Please fill in at least Name and Date of Birth');
+                return;
+            }
+
+            const patient = {
+                id: document.getElementById('newPatientId').textContent,
+                name: name,
+                dateOfBirth: dob,
+                age: document.getElementById('age').value,
+                sex: document.getElementById('sex').value,
+                weight: document.getElementById('weight').value,
+                birthWeight: document.getElementById('birthWeight').value,
+                gestation: document.getElementById('gestation').value,
+                admissionType: document.getElementById('admissionType').value,
+                patientType: document.getElementById('patientType').value,
+                dateAdmission: document.getElementById('dateAdmission').value,
+                dateDischarge: document.getElementById('dateDischarge').value,
+                diagnoses: currentPatientData.diagnoses,
+                documents: currentPatientData.documents,
+                demographicImage: currentPatientData.demographicImage,
+                createdDate: new Date().toISOString()
+            };
+
+            const patients = getPatients();
+            patients.push(patient);
+            localStorage.setItem('patients', JSON.stringify(patients));
+
+            alert('Patient registered successfully!');
+            showHome();
+        }
+
+        function getPatients() {
+            const data = localStorage.getItem('patients');
+            return data ? JSON.parse(data) : [];
+        }
+
+        function resetForm() {
+            document.getElementById('name').value = '';
+            document.getElementById('dob').value = '';
+            document.getElementById('age').value = '';
+            document.getElementById('sex').value = '';
+            document.getElementById('weight').value = '';
+            document.getElementById('birthWeight').value = '';
+            document.getElementById('gestation').value = '';
+            document.getElementById('admissionType').value = '';
+            document.getElementById('patientType').value = 'Outpatient';
+            document.getElementById('dateAdmission').value = '';
+            document.getElementById('dateDischarge').value = '';
+            document.getElementById('icdSearch').value = '';
+            document.getElementById('freeTextDiagnosis').value = '';
+            document.getElementById('selectedDiagnoses').innerHTML = '';
+            document.getElementById('diagnosisCounter').textContent = '0 / 10 diagnoses added';
+            document.getElementById('demoImagePreview').innerHTML = '';
+            document.getElementById('extractedTextSection').classList.add('hidden');
+            document.getElementById('extractedTextContent').textContent = '';
+            document.getElementById('newPatientDocuments').innerHTML = '';
+            document.getElementById('newPatientDocType').value = '';
+        }
+
+        function loadRecentPatients() {
+            const patients = getPatients();
+            const container = document.getElementById('recentPatients');
+            
+            if (patients.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666; padding: 30px;">No patients registered yet</p>';
+                return;
+            }
+
+            const recent = patients.slice(-5).reverse();
+            container.innerHTML = recent.map(p => `
+                <div class="patient-list-item" onclick="showPatientView('${p.id}')">
+                    <div>
+                        <div style="font-weight: 600; color: #333;">${p.name}</div>
+                        <div style="font-size: 14px; color: #666;">${p.id}</div>
+                    </div>
+                    <span class="badge badge-blue">${p.patientType}</span>
+                </div>
+            `).join('');
+        }
+
+        function performSearch() {
+            const searchType = document.getElementById('searchType').value;
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (!searchTerm) {
+                document.getElementById('searchResults').innerHTML = '';
+                return;
+            }
+
+            const patients = getPatients();
+            let results = [];
+
+            if (searchType === 'name') {
+                results = patients.filter(p => p.name.toLowerCase().includes(searchTerm));
+            } else if (searchType === 'diagnosis') {
+                results = patients.filter(p => 
+                    p.diagnoses && p.diagnoses.some(d => 
+                        (d.code && d.code.toLowerCase().includes(searchTerm)) ||
+                        d.description.toLowerCase().includes(searchTerm)
+                    )
+                );
+            }
+
+            const container = document.getElementById('searchResults');
+            if (results.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666; padding: 30px;">No patients found</p>';
+            } else {
+                container.innerHTML = results.map(p => `
+                    <div class="patient-list-item" onclick="showPatientView('${p.id}')">
+                        <div>
+                            <div style="font-weight: 600; color: #333;">${p.name}</div>
+                            <div style="font-size: 14px; color: #666;">ID: ${p.id}</div>
+                            <div style="font-size: 14px; color: #666;">DOB: ${p.dateOfBirth}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="badge badge-blue">${p.patientType}</span>
+                            ${p.diagnoses && p.diagnoses.length > 0 ? `<div style="font-size: 12px; color: #666; margin-top: 5px;">${p.diagnoses.length} diagnosis(es)</div>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function displayPatientDetails(patient) {
+            document.getElementById('patientName').textContent = patient.name;
+            document.getElementById('patientId').textContent = patient.id;
+
+            const photoSection = document.getElementById('demographicPhotoSection');
+            if (patient.demographicImage) {
+                photoSection.innerHTML = `
+                    <div style="margin-bottom: 20px;">
+                        <h3 style="margin-bottom: 10px;">Registration Document</h3>
+                        <img src="${patient.demographicImage}" style="max-width: 100%; max-height: 300px; border-radius: 8px; border: 2px solid #ddd;" alt="Registration document">
+                    </div>
+                `;
+            } else {
+                photoSection.innerHTML = '';
+            }
+
+            const demographics = document.getElementById('patientDemographics');
+            demographics.innerHTML = `
+                <div class="info-card">
+                    <p>Date of Birth</p>
+                    <p>${patient.dateOfBirth}</p>
+                </div>
+                <div class="info-card">
+                    <p>Age</p>
+                    <p>${patient.age}</p>
+                </div>
+                <div class="info-card">
+                    <p>Sex</p>
+                    <p>${patient.sex}</p>
+                </div>
+                <div class="info-card">
+                    <p>Patient Type</p>
+                    <p>${patient.patientType}</p>
+                </div>
+                <div class="info-card">
+                    <p>Weight</p>
+                    <p>${patient.weight} kg</p>
+                </div>
+                <div class="info-card">
+                    <p>Birth Weight</p>
+                    <p>${patient.birthWeight} kg</p>
+                </div>
+                <div class="info-card">
+                    <p>Gestation</p>
+                    <p>${patient.gestation} weeks</p>
+                </div>
+                <div class="info-card">
+                    <p>Admission Type</p>
+                    <p>${patient.admissionType || 'N/A'}</p>
+                </div>
+                <div class="info-card">
+                    <p>Date of Admission</p>
+                    <p>${patient.dateAdmission || 'N/A'}</p>
+                </div>
+                <div class="info-card">
+                    <p>Date of Discharge</p>
+                    <p>${patient.dateDischarge || 'N/A'}</p>
+                </div>
+            `;
+
+            const diagnoses = document.getElementById('patientDiagnoses');
+            if (patient.diagnoses && patient.diagnoses.length > 0) {
+                diagnoses.innerHTML = patient.diagnoses.map(d => `
+                    <div class="diagnosis-item">
+                        <div>
+                            ${d.type === 'ICD' ? 
+                                `<span style="font-weight: 600; color: #1565c0;">${d.code}</span>
+                                 <span style="color: #666;"> - ${d.description}</span>` :
+                                `<span style="font-weight: 600; color: #666;">Free Text:</span>
+                                 <span style="color: #666;"> ${d.description}</span>`
+                            }
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                diagnoses.innerHTML = '<p style="color: #666;">No diagnoses recorded</p>';
+            }
+
+            const documents = document.getElementById('patientDocuments');
+            if (patient.documents && patient.documents.length > 0) {
+                documents.innerHTML = patient.documents.map(doc => `
+                    <div class="doc-item">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                            <div>
+                                <div style="font-weight: 600; color: #333;">${doc.type}</div>
+                                <div style="font-size: 12px; color: #666;">${new Date(doc.date).toLocaleDateString()}</div>
+                            </div>
+                            <span style="font-size: 24px;">📄</span>
+                        </div>
+                        ${doc.image ? `<img src="${doc.image}" style="max-width: 100%; max-height: 200px; border-radius: 6px; margin: 10px 0;" alt="Document">` : ''}
+                        ${doc.extractedText ? `<p style="font-size: 14px; color: #666; margin-top: 10px; max-height: 150px; overflow-y: auto; padding: 10px; background: white; border-radius: 6px;">${doc.extractedText}</p>` : ''}
+                    </div>
+                `).join('');
+            } else {
+                documents.innerHTML = '<p style="color: #666; margin-top: 15px;">No documents uploaded</p>';
+            }
+        }
+
+        // Edit functionality
+        function editPatient() {
+            if (!currentViewingPatient) return;
+            
+            hideAllViews();
+            document.getElementById('editPatientView').classList.remove('hidden');
+            
+            document.getElementById('editPatientId').textContent = currentViewingPatient.id;
+            document.getElementById('editName').value = currentViewingPatient.name;
+            document.getElementById('editDob').value = currentViewingPatient.dateOfBirth;
+            document.getElementById('editAge').value = currentViewingPatient.age;
+            document.getElementById('editSex').value = currentViewingPatient.sex;
+            document.getElementById('editWeight').value = currentViewingPatient.weight;
+            document.getElementById('editBirthWeight').value = currentViewingPatient.birthWeight;
+            document.getElementById('editGestation').value = currentViewingPatient.gestation;
+            document.getElementById('editAdmissionType').value = currentViewingPatient.admissionType || '';
+            document.getElementById('editPatientType').value = currentViewingPatient.patientType;
+            document.getElementById('editDateAdmission').value = currentViewingPatient.dateAdmission || '';
+            document.getElementById('editDateDischarge').value = currentViewingPatient.dateDischarge || '';
+        }
+
+        function saveEditedPatient() {
+            currentViewingPatient.name = document.getElementById('editName').value;
+            currentViewingPatient.dateOfBirth = document.getElementById('editDob').value;
+            currentViewingPatient.age = document.getElementById('editAge').value;
+            currentViewingPatient.sex = document.getElementById('editSex').value;
+            currentViewingPatient.weight = document.getElementById('editWeight').value;
+            currentViewingPatient.birthWeight = document.getElementById('editBirthWeight').value;
+            currentViewingPatient.gestation = document.getElementById('editGestation').value;
+            currentViewingPatient.admissionType = document.getElementById('editAdmissionType').value;
+            currentViewingPatient.patientType = document.getElementById('editPatientType').value;
+            currentViewingPatient.dateAdmission = document.getElementById('editDateAdmission').value;
+            currentViewingPatient.dateDischarge = document.getElementById('editDateDischarge').value;
+
+            const patients = getPatients();
+            const index = patients.findIndex(p => p.id === currentViewingPatient.id);
+            if (index !== -1) {
+                patients[index] = currentViewingPatient;
+                localStorage.setItem('patients', JSON.stringify(patients));
+                alert('Patient details updated successfully!');
+                showPatientView(currentViewingPatient.id);
+            }
+        }
+
+        function cancelEdit() {
+            showPatientView(currentViewingPatient.id);
+        }
+
+        // Manual document entry functions
+        function addManualDocument() {
+            const docType = document.getElementById('docType').value;
+            const manualText = document.getElementById('manualDocText').value.trim();
+
+            if (!docType) {
+                alert('Please select a document type first');
+                return;
+            }
+
+            if (!manualText) {
+                alert('Please enter document details');
+                return;
+            }
+
+            const newDoc = {
+                id: Date.now(),
+                type: docType,
+                date: new Date().toISOString(),
+                extractedText: manualText,
+                isManual: true
+            };
+
+            if (!currentViewingPatient.documents) {
+                currentViewingPatient.documents = [];
+            }
+            currentViewingPatient.documents.push(newDoc);
+
+            const patients = getPatients();
+            const index = patients.findIndex(p => p.id === currentViewingPatient.id);
+            if (index !== -1) {
+                patients[index] = currentViewingPatient;
+                localStorage.setItem('patients', JSON.stringify(patients));
+            }
+
+            document.getElementById('docType').value = '';
+            document.getElementById('manualDocText').value = '';
+            document.getElementById('docUploadSection').classList.add('hidden');
+            displayPatientDetails(currentViewingPatient);
+            alert('Document saved successfully!');
+        }
+
+        function addManualDocumentToNewPatient() {
+            const docType = document.getElementById('newPatientDocType').value;
+            const manualText = document.getElementById('newPatientManualDocText').value.trim();
+
+            if (!docType) {
+                alert('Please select a document type first');
+                return;
+            }
+
+            if (!manualText) {
+                alert('Please enter document details');
+                return;
+            }
+
+            const newDoc = {
+                id: Date.now(),
+                type: docType,
+                date: new Date().toISOString(),
+                extractedText: manualText,
+                isManual: true
+            };
+
+            currentPatientData.documents.push(newDoc);
+            document.getElementById('newPatientDocType').value = '';
+            document.getElementById('newPatientManualDocText').value = '';
+            updateNewPatientDocumentsDisplay();
+            alert('Document added successfully!');
+        }
+
+        // Export database
+        function exportDatabase() {
+            const patients = getPatients();
+            
+            if (patients.length === 0) {
+                alert('No patients to export');
+                return;
+            }
+
+            // Create CSV
+            const headers = ['Patient ID', 'Name', 'Date of Birth', 'Age', 'Sex', 'Weight (kg)', 'Birth Weight (kg)', 'Gestation (weeks)', 'Admission Type', 'Patient Type', 'Date of Admission', 'Date of Discharge', 'Diagnoses', 'Number of Documents', 'Created Date'];
+            
+            const csvRows = patients.map(p => {
+                const diagnosesText = p.diagnoses ? p.diagnoses.map(d => 
+                    d.type === 'ICD' ? `${d.code} - ${d.description}` : d.description
+                ).join('; ') : '';
+                
+                return [
+                    p.id,
+                    p.name,
+                    p.dateOfBirth,
+                    p.age,
+                    p.sex,
+                    p.weight,
+                    p.birthWeight,
+                    p.gestation,
+                    p.admissionType || '',
+                    p.patientType,
+                    p.dateAdmission || '',
+                    p.dateDischarge || '',
+                    `"${diagnosesText}"`,
+                    p.documents ? p.documents.length : 0,
+                    new Date(p.createdDate).toLocaleDateString()
+                ].join(',');
+            });
+
+            const csv = [headers.join(','), ...csvRows].join('\n');
+            
+            // Download
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `SBSCH_PatientDatabase_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('Database exported successfully!');
+        }
+
+        function showLoading(text = 'Processing...') {
+            document.getElementById('loadingText').textContent = text;
+            document.getElementById('progressText').textContent = '';
+            document.getElementById('loading').classList.add('active');
+        }
+
+        function updateProgress(text) {
+            document.getElementById('progressText').textContent = text;
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').classList.remove('active');
+        }
+
+        window.onload = init;
+    </script>
+
+</body></html>
